@@ -1,7 +1,7 @@
 import { Response, Request } from "express";
 import { controller } from "../config/controller/controller";
 import * as userService from "../services/user.services";
-import bcryptjs from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { generateJwtToken } from "../middleware/authJwt";
 
 export const createUser = controller(
@@ -64,10 +64,17 @@ export const authUser = controller(async (req: Request, res: Response) => {
   if (!user) {
     return res.status(400).send("email is not registered");
   }
-  if (password !== user.password) {
+
+const match= await bcrypt.compare(password, user.password)
+if(!match){
+  return res.status(400).send("password is not matched");
+  
+}
+   
+
+
     
-    return res.status(400).send("password is not matched");
-  }
+    
 
   const token = generateJwtToken(user);
   res.status(200).send({ user, token });
