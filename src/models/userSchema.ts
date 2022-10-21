@@ -11,6 +11,14 @@ export const userSchema = new mongoose.Schema<IUser>({
     lastUpdatedPasswordDate: { type: Date, default: null }
 });
 
+userSchema.methods.toJSON = function (this){
+    
+    const user= this.toObject();
+    delete user.password;
+    return user;
+    
+}
+
 userSchema.pre("save", function(next){
     var salt=bcrypt.genSaltSync(10);
     if(this.password && this.isModified("password"))

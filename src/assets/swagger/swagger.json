@@ -1,0 +1,21 @@
+{
+    "definition": {"openapi": "3.0.1",
+    "info": {
+      "description": "This is Meeting Scheduler App",
+      "version": "1.0.5",
+      "title": "Indus Net Technologies",
+      "contact": {
+        "email": "nitish.kumar@indusnet.co.in"
+      }
+    },
+    
+    "servers": [
+        {
+          "url": "http://localhost:3000/"
+        }
+      ]}
+      ,
+
+  "apis": ["./app.ts"]
+
+}

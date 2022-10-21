@@ -2,7 +2,7 @@ import { Response, Request } from "express";
 import { controller } from "../config/controller/controller";
 import * as userService from "../services/user.services";
 import bcrypt from "bcryptjs";
-import { generateJwtToken } from "../middleware/authJwt";
+import { generateJwtToken } from "../utils/generateJwtToken";
 
 export const createUser = controller(
   async (req: Request, res: Response): Promise<void> => {
@@ -65,16 +65,10 @@ export const authUser = controller(async (req: Request, res: Response) => {
     return res.status(400).send("email is not registered");
   }
 
-const match= await bcrypt.compare(password, user.password)
-if(!match){
-  return res.status(400).send("password is not matched");
-  
-}
-   
-
-
-    
-    
+  const match = await bcrypt.compare(password, user.password);
+  if (!match) {
+    return res.status(400).send("password is not matched");
+  }
 
   const token = generateJwtToken(user);
   res.status(200).send({ user, token });
