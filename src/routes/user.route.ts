@@ -4,17 +4,17 @@ import { tokenVerifier } from "../middleware/tokenVerifier";
 
 const userRouter = express.Router();
 
-userRouter.post("/", userController.createUser);
+userRouter.post("/signup", userController.createUser);
 
 userRouter.get("/",tokenVerifier,userController.getUsers);
 
 userRouter.get("/:id", userController.getSingleUser)
 
-userRouter.patch("/:id",userController.updateSingleUser)
+userRouter.patch("/:id/update",userController.updateSingleUser)
 
-userRouter.delete("/:id", userController.deleteSingleUser)
+userRouter.delete("/:id/delete", userController.deleteSingleUser)
 
-userRouter.post("/login",userController.authUser)
+userRouter.post("/login",userController.login)
 
 
 

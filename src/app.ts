@@ -7,7 +7,7 @@ dotenv.config();
 import swaggerUi from "swagger-ui-express";
 import swaggerJSDoc from "swagger-jsdoc";
 
-import * as swagerdocuments from "@assets/swagger/swagger"
+import swaggerdoc from "./assets/swagger/swagger.json"
 
 const app = express();
 
@@ -15,26 +15,26 @@ app.use(express.json());
 
 // app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerJSDoc));
 
-const options = {
-  definition: {
-    openapi: "3.0.1",
-    info: {
-      title: "typecsript CRUD app using swagger",
-      version: "1.0.0",
-    },
-    servers: [
-      {
-        url: "http://localhost:3000/",
-      },
-    ],
-  },
+// const options = {
+//   definition: {
+//     openapi: "3.0.1",
+//     info: {
+//       title: "typecsript CRUD app using swagger",
+//       version: "1.0.0",
+//     },
+//     servers: [
+//       {
+//         url: "http://localhost:3000/",
+//       },
+//     ],
+//   },
 
-  apis: ["./app.ts"],
-};
+//   apis: ["./app.ts"],
+// };
 
-const swaggerSpec= swaggerJSDoc(options);
+// const swaggerSpec= swaggerJSDoc(swagerdoc);
 
-app.use('/api-docs',swaggerUi.serve, swaggerUi.setup(swaggerSpec))
+app.use('/api-docs',swaggerUi.serve, swaggerUi.setup(swaggerdoc))
 
 
 

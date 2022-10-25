@@ -58,7 +58,7 @@ export const deleteSingleUser = controller(
   }
 );
 
-export const authUser = controller(async (req: Request, res: Response) => {
+export const login = controller(async (req: Request, res: Response) => {
   const { email, password } = req.body;
   const user = await userService.findUserByEmail(email);
   if (!user) {
