@@ -8,11 +8,11 @@ userRouter.post("/signup", userController.createUser);
 
 userRouter.get("/",tokenVerifier,userController.getUsers);
 
-userRouter.get("/:id", userController.getSingleUser)
+userRouter.get("/:id",tokenVerifier, userController.getSingleUser)
 
-userRouter.patch("/:id/update",userController.updateSingleUser)
+userRouter.patch("/:id",userController.updateSingleUser)
 
-userRouter.delete("/:id/delete", userController.deleteSingleUser)
+userRouter.delete("/:id", userController.deleteSingleUser)
 
 userRouter.post("/login",userController.login)
 
