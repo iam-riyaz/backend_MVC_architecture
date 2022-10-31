@@ -28,7 +28,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/loginResponseObject"
+                  "$ref": "#/components/schemas/successResponseObject"
                 }
               }
             }
@@ -63,12 +63,7 @@
               }
             }
           }
-        },
-        "security": [
-          {
-            "userAccessToken": []
-          }
-        ]
+        }
       }
     },
     "/users/signup": {
@@ -388,7 +383,16 @@
           }
         ],
         "responses": {
-          
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
           "400": {
             "description": "Bad Request",
             "content": {
@@ -521,18 +525,14 @@
           },
           "data": {
             "type": "object",
-            "properties": {
-              "user": {
                 "$ref": "#/components/schemas/user"
-              }
-            }
           }
         },
         "example": {
           "success": true,
           "status": 201,
           "message": "Created Successfully",
-          "data": {}
+          "data": {"_id":"user's unique ID","name":"name of user", "email":"email of user", "mobile":"mobile of user","lastUpdatedPassword":"last updated password"}
         }
       },
       "successResponseObject": {
@@ -550,18 +550,14 @@
           },
           "data": {
             "type": "object",
-            "properties": {
-              "user": {
-                "$ref": "#/components/schemas/user"
-              }
-            }
+             "$ref": "#/components/schemas/user"
           }
         },
         "example": {
           "success": true,
           "status": 200,
-          "message": "Successful",
-          "data": {}
+          "message": "Successfully completed request",
+          "data": {"_id":"user's unique ID","name":"name of user", "email":"email of user", "mobile":"mobile of user","lastUpdatedPassword":"last updated password"}
         }
       },
       "loginResponseObject": {
@@ -580,25 +576,20 @@
           "data": {
             "type": "object",
             "properties": {
-              "tokens": {
+              
+              "user": {
+                "$ref": "#/components/schemas/user"
+              },
+              "token": {
                 "type": "object",
                 "properties": {
                   "Access token": {
                     "type": "string"
                   },
-                  "Access Token Expiry": {
-                    "type": "string"
-                  },
-                  "Refresh Token": {
-                    "type": "string"
-                  },
-                  "Refresh Token Expiry": {
+                  "Expire in": {
                     "type": "string"
                   }
                 }
-              },
-              "user": {
-                "$ref": "#/components/schemas/user"
               }
             }
           }
@@ -607,7 +598,20 @@
           "success": true,
           "status": 200,
           "message": "Login Successfully",
-          "data": {}
+          "data":{
+            "user": {
+              "_id": "user's unique id",
+              "name": "user's name",
+              "email": "user's email address",
+              "mobile": "user's mobile number",
+              "lastUpdatedPasswordDate": null,
+              "__v": 0
+            },
+            "token": {
+              "accessToken": "accessToken provided at the time of Login",
+              "expiresIn": "automatic expiring time of accessToken"
+            }
+          }
         }
       },
       
@@ -615,7 +619,7 @@
         "type": "object",
         "properties": {
           "_id": {
-            "type": "integer"
+            "type": "string"
           },
           "name": {
             "type": "string"
@@ -623,11 +627,12 @@
           "email": {
             "type": "string"
           },
-          "password": {
-            "type": "string"
-          },
+          
           "mobile":{
             "type":"number"
+          },
+          "lastUpdatedPassword":{
+            "type":"string"
           }
         }
       }

@@ -1,7 +1,9 @@
 import express from "express";
 import dotenv from "dotenv";
 import { userRouter } from "./routes/user.route";
+import {bookRouter} from "./routes/book.route"
 import { connectDB } from "./config/db";
+import {errors as celebrateErrors} from "celebrate"
 dotenv.config();
 
 import swaggerUi from "swagger-ui-express";
@@ -13,26 +15,7 @@ const app = express();
 
 app.use(express.json());
 
-// app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerJSDoc));
 
-// const options = {
-//   definition: {
-//     openapi: "3.0.1",
-//     info: {
-//       title: "typecsript CRUD app using swagger",
-//       version: "1.0.0",
-//     },
-//     servers: [
-//       {
-//         url: "http://localhost:3000/",
-//       },
-//     ],
-//   },
-
-//   apis: ["./app.ts"],
-// };
-
-// const swaggerSpec= swaggerJSDoc(swagerdoc);
 
 app.use('/api-docs',swaggerUi.serve, swaggerUi.setup(swaggerdoc))
 
@@ -43,6 +26,10 @@ app.get("/", (req, res) => {
 });
 
 app.use("/users", userRouter);
+
+app.use("/books", bookRouter);
+
+app.use(celebrateErrors());
 
 const port = process.env.PORT || 3000;
 

@@ -14,7 +14,7 @@ export const createUser = controller(
       password,
       mobile,
     });
-    res.status(200).send({ user });
+    res.status(200).send({success:true,status:200, message:"Created Successfully", data: {user} });
   }
 );
 
@@ -22,21 +22,27 @@ export const getUsers = controller(
   async (req: Request, res: Response): Promise<void> => {
     const users = await userService.getUsers();
 
-    res.status(200).send(users);
+    res
+      .status(200)
+      .send({ success: true, status: 200, message: "Success", data: {users} });
   }
 );
 
 export const getSingleUser = controller(
-  async (req: Request, res: Response): Promise<void> => {
+  async (req: Request, res: Response) => {
     const _id = req.params.id;
     const user = await userService.getSingleUser(_id);
 
-    res.status(200).send(user);
+    if(!user){
+      return res.status(400).send({staus:400,message: 'User not found',validationErrors:"user does not exist"})
+    }
+
+    res.status(200).send({success:true, status:200, message:"success",data:{user}});
   }
 );
 
 export const updateSingleUser = controller(
-  async (req: Request, res: Response): Promise<void> => {
+  async (req: Request, res: Response) => {
     const _id = req.params.id;
     const { name, email, mobile } = req.body;
     const user = await userService.updateSingleUser(_id, {
@@ -45,16 +51,24 @@ export const updateSingleUser = controller(
       mobile,
     });
 
-    res.status(200).send(user);
+    if(!user){
+      return res.status(400).send({staus:400,message: 'User not found to update',validationErrors:"user does not exist"})
+    }
+
+    res.status(200).send({success:true, status:200,message:"Updated Successfully",data:{user}});
   }
 );
 
 export const deleteSingleUser = controller(
-  async (req: Request, res: Response): Promise<void> => {
+  async (req: Request, res: Response) => {
     const _id = req.params.id;
     const user = await userService.deleteSingleUser(_id);
 
-    res.status(200).send(user);
+    if(!user){
+      return res.status(400).send({staus:400,message: 'User not found to delete',validationErrors:"user does not exist"})
+    }
+
+    res.status(200).send({success:true, status:200,message:"Deleted Successfully",data:{user}});
   }
 );
 
@@ -71,5 +85,5 @@ export const login = controller(async (req: Request, res: Response) => {
   }
 
   const token = generateJwtToken(user);
-  res.status(200).send({ user, token });
+  res.status(200).send({success:true, status:200,message:"Login Successfully",data:{user,token}});
 });

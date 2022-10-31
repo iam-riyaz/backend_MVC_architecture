@@ -1,23 +1,25 @@
+import { celebrate, Joi, Segments } from "celebrate";
 import express from "express";
 import * as userController from "../controllers/user.controller";
 import { tokenVerifier } from "../middleware/tokenVerifier";
+import * as validation from "../middleware/validation/userValidation";
 
 const userRouter = express.Router();
 
-userRouter.post("/signup", userController.createUser);
+userRouter.post(
+  "/signup",
+  validation.createUserValidator,
+  userController.createUser
+);
 
-userRouter.get("/",tokenVerifier,userController.getUsers);
+userRouter.get("/", userController.getUsers);
 
-userRouter.get("/:id",tokenVerifier, userController.getSingleUser)
+userRouter.get("/:id", tokenVerifier, userController.getSingleUser);
 
-userRouter.patch("/:id",userController.updateSingleUser)
+userRouter.patch("/:id",validation.updateUserValidator, userController.updateSingleUser);
 
-userRouter.delete("/:id", userController.deleteSingleUser)
+userRouter.delete("/:id", userController.deleteSingleUser);
 
-userRouter.post("/login",userController.login)
-
-
-
-
+userRouter.post("/login", userController.login);
 
 export { userRouter };

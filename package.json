@@ -20,10 +20,13 @@
   "homepage": "https://github.com/iam-riyaz/typescript_learning#readme",
   "dependencies": {
     "bcryptjs": "^2.4.3",
+    "celebrate": "^15.0.1",
     "cookie-parser": "^1.4.6",
     "cookies": "^0.8.0",
     "dotenv": "^16.0.3",
     "express": "^4.18.2",
+    "joi-password": "^4.0.0",
+    "joi-phone-number": "^5.1.1",
     "jsonwebtoken": "^8.5.1",
     "mongoose": "^6.6.5",
     "swagger-jsdoc": "^6.2.5",
