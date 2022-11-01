@@ -1,6 +1,7 @@
 import { celebrate, Joi, Segments } from "celebrate";
 import express from "express";
 import * as userController from "../controllers/user.controller";
+import { fileUploadMiddleware } from "../middleware/fileUpload";
 import { tokenVerifier } from "../middleware/tokenVerifier";
 import * as validation from "../middleware/validation/userValidation";
 

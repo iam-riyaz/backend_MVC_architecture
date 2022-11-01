@@ -6,8 +6,9 @@ export const bookSchema=new mongoose.Schema<IBook>({
 
     title:{type:String, required:true},
     writer: { type: String, required: true },
-    description: { type:String,required:true}
-});
+    description: { type:String,required:true},
+    cover:{type:String}
+},{versionKey:false});
 
 
 

@@ -6,7 +6,8 @@ export const createBookValidator =  celebrate({
     [Segments.BODY]: Joi.object().keys({
       title: Joi.string().required(),
       writer: Joi.string().required(),
-      description: Joi.string().required()
+      description: Joi.string().required(),
+      cover:Joi.object()
       
     })
   })
@@ -15,7 +16,8 @@ export const createBookValidator =  celebrate({
     [Segments.BODY]: Joi.object().keys({
       title: Joi.string(),
       writer: Joi.string(),
-      description: Joi.string()
+      description: Joi.string(),
+      over:Joi.object()
       
     })
   })

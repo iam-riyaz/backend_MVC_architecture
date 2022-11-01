@@ -6,12 +6,22 @@ import exp from "constants";
 
 export const createBook = controller(async (req: Request, res: Response) => {
   const { title, writer, description } = req.body;
+  
 
+  
   const book = await bookService.createBook({
     title,
     writer,
-    description,
+    description
   });
+
+  if(req.file!==undefined){
+   
+    book.cover = req.file.path
+  }
+
+  console.log(req.body,req.file)
+
 
   res
     .status(200)
@@ -43,11 +53,11 @@ export const getSingleBook = controller(async (req: Request, res: Response) => {
 export const updateSingleBook = controller(
   async (req: Request, res: Response) => {
     const _id = req.params.id;
-    const { title, writer, description } = req.body;
+    const { title, writer, description,cover } = req.body;
     const book = await bookService.updateSingleBook(_id, {
       title,
       writer,
-      description,
+      description,cover
     });
 
     if(!book){
