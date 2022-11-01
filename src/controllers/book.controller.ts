@@ -17,7 +17,7 @@ export const createBook = controller(async (req: Request, res: Response) => {
 
   if(req.file!==undefined){
    
-    book.cover = req.file.path
+    book.cover = req.file.filename
   }
 
   console.log(req.body,req.file)
@@ -53,12 +53,18 @@ export const getSingleBook = controller(async (req: Request, res: Response) => {
 export const updateSingleBook = controller(
   async (req: Request, res: Response) => {
     const _id = req.params.id;
-    const { title, writer, description,cover } = req.body;
+    const { title, writer, description } = req.body;
+    // const bookData={title,writer,description}
     const book = await bookService.updateSingleBook(_id, {
       title,
       writer,
-      description,cover
+      description
     });
+
+    if(req.file!==undefined && book!==null){
+   
+      book.cover = req.file.filename
+    }
 
     if(!book){
         return res.status(400).send({status:400, message:"book not found"})

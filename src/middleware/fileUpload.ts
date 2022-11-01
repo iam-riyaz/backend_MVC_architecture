@@ -25,7 +25,8 @@ const filestorage = multer.diskStorage({
         callback: FileNameCallback
     ): void => {
         const uniquePreFix=Date.now();
-        callback(null,uniquePreFix+"__"+file.originalname)
+        const _id=req.params.id;
+        callback(null,_id+"__"+file.originalname)
     }
 })
 
@@ -86,9 +87,6 @@ export const fileUploadMiddleware =(cover:string)=>{
                 return next()
             }
               
-          
-
-
         })
        
     }
