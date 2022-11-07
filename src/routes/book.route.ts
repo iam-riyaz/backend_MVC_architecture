@@ -11,6 +11,6 @@ bookRouter.get("/",bookController.getBooks);
 
 bookRouter.get("/:id", bookController.getSingleBook)
 
-bookRouter.patch("/:id", validation.updateBookValidator,bookController.updateSingleBook);
+bookRouter.patch("/:id",fileUploadMiddleware("cover"), validation.updateBookValidator,bookController.updateSingleBook);
 
 bookRouter.delete("/:id", bookController.deleteSingleBook);

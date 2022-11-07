@@ -1,6 +1,6 @@
 import exp from "constants";
 import { IUserCreate, IUserUpdate } from "../models/user.model";
-import { User } from "../models/userSchema";
+import { User } from "../models/schema/userSchema";
 
 export const createUser = (userData: IUserCreate) => {
   const user = new User({ ...userData });

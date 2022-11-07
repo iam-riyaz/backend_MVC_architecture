@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { IUser } from "./user.model";
+import { IUser } from "../user.model";
 import bcrypt from "bcryptjs";
 import { NextFunction } from "express";
 
@@ -29,6 +29,6 @@ next()
 })
 
 
-export const User = mongoose.model<IUser>("ts_crud", userSchema);
+export const User = mongoose.model<IUser>("user", userSchema);
 
 
