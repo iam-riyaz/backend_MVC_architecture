@@ -21,14 +21,15 @@ app.use(express.json());
 let options={
   dotfile: "ignore",
   etag:true,
-  extensions: ["htm","html"],
+  extensions: ["htm","html","jpeg","jpg","png"],
   index:false,
   maxAge:"7d",
   redirect:false,
  
 }
 
-app.use(express.static("public",options))
+app.use(express.static('public'));
+
 
 
 
