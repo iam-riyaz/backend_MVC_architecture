@@ -7,6 +7,8 @@ import exp from "constants";
 import { fstat } from "fs";
 import path from "path";
 import { callbackify } from "util";
+import { ensureDirectory } from "../utils/ensureDirectory";
+import { UPLOAD_DIRECTORY } from "../constants/uploadDirectory";
 
 export const createBook = controller(async (req: Request, res: Response) => {
   const { title, author, description } = req.body;
@@ -21,8 +23,9 @@ export const createBook = controller(async (req: Request, res: Response) => {
 
   const oldpath = req.file?.path;
   const extension = req.file?.filename.split(".")[1];
+
   const newpath =
-    path.join(__dirname, `../uploads/${book._id}`) + "." + extension;
+    path.join(__dirname, `../../public/${book._id}`) + "." + extension;
 
   if (!oldpath) {
     return;
