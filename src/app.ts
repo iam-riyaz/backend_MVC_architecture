@@ -23,27 +23,9 @@ app.use(express.json());
 
 app.use(express.static("public"));
 
-
-console.log("dir",UPLOAD_DIRECTORY)
+console.log("dir", UPLOAD_DIRECTORY);
 
 ensureDirectory(UPLOAD_DIRECTORY);
-
-
-
-
-// let myname="riyaz ahmad";
-
-// export function myfn(myname:string) {
-//   console.log(myname)
-// }
-// myfn(myname)
-// console.log("pathDiretory: ", pathDiretory);
-
-// if(!fs.existsSync(pathDiretory)){
-
-//   fs.mkdirSync(pathDiretory)
-
-// }
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerdoc));
 

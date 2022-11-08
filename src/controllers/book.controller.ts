@@ -47,7 +47,12 @@ export const createBook = controller(async (req: Request, res: Response) => {
 });
 
 export const getBooks = controller(async (req: Request, res: Response) => {
-  const books = await bookService.getBooks();
+
+  
+  const page =parseInt( req.query) || 1;
+  const pagesize = parseInt (req.query.pagesize) || 10;
+
+  const books = await bookService.getBooks(pagesize,page);
   res
     .status(200)
     .send({ success: true, status: 200, message: "success", data: { books } });
