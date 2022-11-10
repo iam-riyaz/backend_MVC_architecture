@@ -3,6 +3,11 @@ import { controller } from "../config/controller/controller";
 import * as userService from "../services/user.services";
 import bcrypt from "bcryptjs";
 import { generateJwtToken } from "../utils/generateJwtToken";
+import { transporter } from "../config/mail";
+import { constants } from "buffer";
+import { type } from "os";
+import path from "path";
+import { mailSenderFunction } from "../utils/mailers/mail";
 
 export const createUser = controller(
   async (req: Request, res: Response): Promise<void> => {
@@ -14,6 +19,11 @@ export const createUser = controller(
       password,
       mobile,
     });
+
+    mailSenderFunction();
+
+    
+    
     res.status(200).send({success:true,status:200, message:"Created Successfully", data: {user} });
   }
 );

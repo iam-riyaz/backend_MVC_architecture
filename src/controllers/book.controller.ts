@@ -9,6 +9,7 @@ import path from "path";
 import { callbackify } from "util";
 import { ensureDirectory } from "../utils/ensureDirectory";
 import { UPLOAD_DIRECTORY } from "../constants/uploadDirectory";
+import { Book } from "../models/schema/bookSchema";
 
 export const createBook = controller(async (req: Request, res: Response) => {
   const { title, author, description } = req.body;
@@ -46,16 +47,22 @@ export const createBook = controller(async (req: Request, res: Response) => {
   });
 });
 
+
+
 export const getBooks = controller(async (req: Request, res: Response) => {
 
   
-  const page =parseInt( req.query) || 1;
-  const pagesize = parseInt (req.query.pagesize) || 10;
+  const page =parseInt( (req.query.page || "1" )as string ) || 1;
+  const pagesize = parseInt ((req.query.pagesize || "5") as string) || 10;
+  const skip = (page-1)* pagesize;
+  
+  const totalPages= Math.ceil((await Book.find().countDocuments())/pagesize)
+ 
+  const books = await bookService.getBooks(pagesize,page,skip);
 
-  const books = await bookService.getBooks(pagesize,page);
   res
     .status(200)
-    .send({ success: true, status: 200, message: "success", data: { books } });
+    .send({ success: true, status: 200, message: "success", data: { books }, Total_Number_Of_Pages:totalPages });
 });
 
 export const getSingleBook = controller(async (req: Request, res: Response) => {

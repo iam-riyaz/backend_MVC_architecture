@@ -10,10 +10,10 @@ export const createBook=async(bookData:IBook)=>{
     return book.save();
 }
 
-export const getBooks= async (pagesize:number ,page:number)=>{
+export const getBooks= async (pagesize:number ,page:number,skip:number)=>{
 
     
-    return await Book.find().limit(pagesize);
+    return await Book.find().skip(skip).limit(pagesize);
 }
 
 export const getSingleBook= async (_id:string)=>{
