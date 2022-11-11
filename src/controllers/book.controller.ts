@@ -47,22 +47,31 @@ export const createBook = controller(async (req: Request, res: Response) => {
   });
 });
 
-
-
 export const getBooks = controller(async (req: Request, res: Response) => {
 
+  const page = parseInt((req.query.page || "1") as string) || 1;
+  const pagesize = parseInt((req.query.pagesize || "5") as string) || 10;
+  const skip = (page - 1) * pagesize;
+  const order = (req.query.title || "asc") as "asc" | "desc" 
+  const totalPages = Math.ceil((await Book.find().countDocuments()) / pagesize);
   
-  const page =parseInt( (req.query.page || "1" )as string ) || 1;
-  const pagesize = parseInt ((req.query.pagesize || "5") as string) || 10;
-  const skip = (page-1)* pagesize;
-  
-  const totalPages= Math.ceil((await Book.find().countDocuments())/pagesize)
- 
-  const books = await bookService.getBooks(pagesize,page,skip);
+  console.log("book")
+  console.log("pagesize: " + pagesize, "skip: "+skip )
+
+
+  const books = await bookService.getBooks({pagesize, page, skip,order});
+
+
 
   res
     .status(200)
-    .send({ success: true, status: 200, message: "success", data: { books }, Total_Number_Of_Pages:totalPages });
+    .send({
+      success: true,
+      status: 200,
+      message: "success",
+      data: { books },
+      Total_Number_Of_Pages: totalPages,
+    });
 });
 
 export const getSingleBook = controller(async (req: Request, res: Response) => {

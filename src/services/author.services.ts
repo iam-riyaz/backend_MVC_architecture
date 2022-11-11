@@ -10,9 +10,9 @@ export const createAuthor=(authorData:IAuthor)=>{
     return author.save();
 }
 
-export const getAuthors= async ()=>{
+export const getAuthors= async ({page,pagesize,skip,order}:{pagesize:number ,page:number,skip:number,order:"asc" | "desc"})=>{
 
-    return await Author.find();
+return await Author.find().sort({name:order}).skip(skip).limit(pagesize);
 
 }
 

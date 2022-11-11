@@ -14,8 +14,22 @@ export function generateJwtToken(user: IUser) {
   const accessToken = jwt.sign(
     { name: user.name, email: user.email },
     process.env.SECRET_KEY,
-    { expiresIn: "1 hour" }
+    { expiresIn: "2m" }
   );
-  return { accessToken, expiresIn: "1d" };
+  return { accessToken, expiresIn: "2m" };
 }
 
+
+export function generateRefreshJwtToken(user: IUser) {
+  if (!process.env.REFRESH_SECRET_KEY) {
+    throw new Error("REFRESH_SECRET_KEY environment variable is not defined");
+  }
+
+  console.log(user);
+  const refreshToken = jwt.sign(
+    { name: user.name, email: user.email },
+    process.env.REFRESH_SECRET_KEY,
+    { expiresIn: "1y" }
+  );
+  return { refreshToken, expiresIn: "1y" } ;
+}

@@ -16,8 +16,12 @@ export const tokenVerifier = async (
     return new Error("secret key not provided by Database");
   }
 
+  
+
   try {
-    await jwt.verify(token, process.env.SECRET_KEY);
+    const myconst=await jwt.verify(token, process.env.SECRET_KEY);
+    console.log("myconst", myconst);
+  
     next();
   } catch (err) {
     return res.status(400).send("User is not authenticated please login first");

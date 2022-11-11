@@ -7,9 +7,9 @@ export const createUser = (userData: IUserCreate) => {
   return user.save();
 };
 
-export const getUsers = async()=>{
+export const getUsers = async({skip,pagesize,order}:{pagesize:number,skip:number,order:"asc" | "desc"})=>{
 
- return await User.find();
+ return await User.find().sort({name:order}).skip(skip).limit(pagesize);
 } 
 
 export const getSingleUser = async (_id: string) => {

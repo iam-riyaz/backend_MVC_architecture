@@ -32,11 +32,21 @@ export const createAuthor = controller(async (req: Request, res: Response) => {
 });
 
 export const getAuthors = controller(async (req: Request, res: Response) => {
-  const author = await authorService.getAuthors();
+
+  const page = parseInt((req.query.page || "1") as string) || 1;
+  const pagesize = parseInt((req.query.pagesize || "5") as string) || 10;
+  const skip = (page - 1) * pagesize;
+  const order = (req.query.name || "asc") as "asc" | "desc" 
+  const totalPages = Math.ceil((await Author.find().countDocuments()) / pagesize);
+
+
+
+
+  const author = await authorService.getAuthors({page,pagesize,skip,order});
 
   res
     .status(200)
-    .send({ success: true, status: 200, message: "success", data: { author } });
+    .send({ success: true, status: 200, message: "success", data: { author },Total_Number_Of_Pages: totalPages, });
 });
 
 export const getSingleAuthor = controller(

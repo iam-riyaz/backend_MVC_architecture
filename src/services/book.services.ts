@@ -1,3 +1,4 @@
+import { title } from "process";
 import { IBook } from "../models/book.model";
 import { Book } from "../models/schema/bookSchema";
 
@@ -10,10 +11,10 @@ export const createBook=async(bookData:IBook)=>{
     return book.save();
 }
 
-export const getBooks= async (pagesize:number ,page:number,skip:number)=>{
+export const getBooks= async ({pagesize, page, skip,order}:{pagesize:number ,page:number,skip:number,order:"asc" | "desc"})=>{
 
-    
-    return await Book.find().skip(skip).limit(pagesize);
+    // let sortedBooks= await
+    return await Book.find().sort({title:order}).skip(skip).limit(pagesize);
 }
 
 export const getSingleBook= async (_id:string)=>{
