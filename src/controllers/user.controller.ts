@@ -2,7 +2,10 @@ import { Response, Request } from "express";
 import { controller } from "../config/controller/controller";
 import * as userService from "../services/user.services";
 import bcrypt from "bcryptjs";
-import { generateJwtToken, generateRefreshJwtToken } from "../utils/generateJwtToken";
+import {
+  generateJwtToken,
+  generateRefreshJwtToken,
+} from "../utils/generateJwtToken";
 import { transporter } from "../config/mail";
 import { constants } from "buffer";
 import { type } from "os";
@@ -35,14 +38,12 @@ export const createUser = controller(
     console.log(email);
     mailSenderFunction(mailOptionsSender);
 
-    res
-      .status(200)
-      .send({
-        success: true,
-        status: 200,
-        message: "Created Successfully",
-        data: { user },
-      });
+    res.status(200).send({
+      success: true,
+      status: 200,
+      message: "Created Successfully",
+      data: { user },
+    });
   }
 );
 
@@ -59,15 +60,13 @@ export const getUsers = controller(async (req: Request, res: Response) => {
 
   const users = await userService.getUsers({ skip, pagesize, order });
 
-  res
-    .status(200)
-    .send({
-      success: true,
-      status: 200,
-      message: "Success",
-      data: { users },
-      Total_Number_Of_Pages: totalPages,
-    });
+  res.status(200).send({
+    success: true,
+    status: 200,
+    message: "Success",
+    data: { users },
+    Total_Number_Of_Pages: totalPages,
+  });
 });
 
 export const getSingleUser = controller(async (req: Request, res: Response) => {
@@ -75,13 +74,11 @@ export const getSingleUser = controller(async (req: Request, res: Response) => {
   const user = await userService.getSingleUser(_id);
 
   if (!user) {
-    return res
-      .status(400)
-      .send({
-        staus: 400,
-        message: "User not found",
-        validationErrors: "user does not exist",
-      });
+    return res.status(400).send({
+      staus: 400,
+      message: "User not found",
+      validationErrors: "user does not exist",
+    });
   }
 
   res
@@ -100,23 +97,19 @@ export const updateSingleUser = controller(
     });
 
     if (!user) {
-      return res
-        .status(400)
-        .send({
-          staus: 400,
-          message: "User not found to update",
-          validationErrors: "user does not exist",
-        });
+      return res.status(400).send({
+        staus: 400,
+        message: "User not found to update",
+        validationErrors: "user does not exist",
+      });
     }
 
-    res
-      .status(200)
-      .send({
-        success: true,
-        status: 200,
-        message: "Updated Successfully",
-        data: { user },
-      });
+    res.status(200).send({
+      success: true,
+      status: 200,
+      message: "Updated Successfully",
+      data: { user },
+    });
   }
 );
 
@@ -126,23 +119,19 @@ export const deleteSingleUser = controller(
     const user = await userService.deleteSingleUser(_id);
 
     if (!user) {
-      return res
-        .status(400)
-        .send({
-          staus: 400,
-          message: "User not found to delete",
-          validationErrors: "user does not exist",
-        });
+      return res.status(400).send({
+        staus: 400,
+        message: "User not found to delete",
+        validationErrors: "user does not exist",
+      });
     }
 
-    res
-      .status(200)
-      .send({
-        success: true,
-        status: 200,
-        message: "Deleted Successfully",
-        data: { user },
-      });
+    res.status(200).send({
+      success: true,
+      status: 200,
+      message: "Deleted Successfully",
+      data: { user },
+    });
   }
 );
 
@@ -159,59 +148,47 @@ export const login = controller(async (req: Request, res: Response) => {
   }
 
   const token = generateJwtToken(user);
-  const refreshToken= generateRefreshJwtToken(user)
-  res
-    .status(200)
-    .send({
-      success: true,
-      status: 200,
-      message: "Login Successfully",
-      data: { user, token,refreshToken },
-    });
-});
-
-export const refreshToken= controller(async (req: Request, res: Response)=>{
-
-const {refreshToken} =req.body
-
-if(!refreshToken)
-{
-  return " refreshToken not found"
-}
-const refreshPayload= await refreshTokenVerifier(refreshToken)
-
-
-// ------------------------------------------------
-const { email, password } = req.body;
-const user = await userService.findUserByEmail(email);
-if (!user) {
-  return res.status(400).send("email is not registered");
-}
-
-// const match = await bcrypt.compare(password, user.password);
-// if (!match) {
-//   return res.status(400).send("password is not matched");
-// }
-
-const token = generateJwtToken(user);
-const refreshTokenNew= generateRefreshJwtToken(user)
-res
-  .status(200)
-  .send({
+  const refreshToken = generateRefreshJwtToken(user);
+  res.status(200).send({
     success: true,
     status: 200,
     message: "Login Successfully",
-    data: { user, token,refreshTokenNew },
+    data: { user, token, refreshToken },
+  });
+});
+
+export const refreshToken = controller(async (req: Request, res: Response) => {
+  const { refreshToken } = req.body;
+
+  if (!refreshToken) {
+    return " refreshToken not found";
+  }
+  const refreshPayload = await refreshTokenVerifier(refreshToken);
+
+  // ------------------------------------------------
+  const { email, password } = req.body;
+  const user = await userService.findUserByEmail(email);
+  if (!user) {
+    return res.status(400).send("email is not registered");
+  }
+
+  // const match = await bcrypt.compare(password, user.password);
+  // if (!match) {
+  //   return res.status(400).send("password is not matched");
+  // }
+
+  const token = generateJwtToken(user);
+  const refreshTokenNew = generateRefreshJwtToken(user);
+  res.status(200).send({
+    success: true,
+    status: 200,
+    message: "Login Successfully",
+    data: { user, token, refreshTokenNew },
   });
 
+  // if(!refreshToken) {return "refreshToken not found"}
 
+  // //  const options=await refreshTokenVerifier(refreshToken)
 
-
-
-// if(!refreshToken) {return "refreshToken not found"}
-
-// //  const options=await refreshTokenVerifier(refreshToken)
-
-//  console.log("payload: ")
-
-})
+  //  console.log("payload: ")
+});
