@@ -14,9 +14,9 @@ export function generateJwtToken(user: IUser) {
   const accessToken = jwt.sign(
     { name: user.name, email: user.email },
     process.env.SECRET_KEY,
-    { expiresIn: "2m" }
+    { expiresIn: "20s" }
   );
-  return { accessToken, expiresIn: "2m" };
+  return { accessToken, expiresIn: "20s" };
 }
 
 

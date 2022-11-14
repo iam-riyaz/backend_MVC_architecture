@@ -165,8 +165,9 @@ export const refreshToken = controller(async (req: Request, res: Response) => {
   }
   const refreshPayload = await refreshTokenVerifier(refreshToken);
 
+  console.log("refreshPayload: ", refreshPayload.email);
   // ------------------------------------------------
-  const { email, password } = req.body;
+  const { email } = refreshPayload
   const user = await userService.findUserByEmail(email);
   if (!user) {
     return res.status(400).send("email is not registered");
