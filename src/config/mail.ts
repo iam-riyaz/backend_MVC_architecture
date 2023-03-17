@@ -5,8 +5,8 @@ export const transporter = nodemailer.createTransport({
     host: 'smtp.gmail.com',
     port: 465,
     auth: {
-        user: 'riyazahmad.online@gmail.com',
-        pass: 'usezmsfhvuopljqq'
+        user: '',
+        pass: ''
     }
 });
 
